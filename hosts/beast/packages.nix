@@ -156,7 +156,10 @@ in
       actionlint # GitHub Actions workflow linter — catches YAML/syntax bugs before CI does
       tflint # Terraform linter — catches provider/version issues in HCL
       devenv # Per-project dev shells — gives agents a reproducible env per repo (direnv-driven)
-      hadolint # Dockerfile linter — agents WILL write Dockerfiles; catches issues at write-time
+      # Unstable's hadolint 2.15.1 pulls language-docker 16.0.0, whose
+      # Cabal time bound rejects the bundled GHC dependency. Keep the linter
+      # on the existing stable pin until the unstable dependency builds again.
+      pkgs-stable.hadolint
       pi-coding-agent # Mario Zechner's pi — minimal, AGENTS.md-aware, skills/extensions-driven CLI
     ];
   };
